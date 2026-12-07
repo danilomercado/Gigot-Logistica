@@ -1,4 +1,4 @@
-# Reparto Gigot
+# Reparto
 
 App Android para un repartidor de cosméticos con 20 años de calle. Importa los pedidos de la campaña, los muestra en el orden de reparto, registra entregas y aprende dónde vive cada clienta. Tiene que andar sin internet. La usa una persona que no es técnica, al sol y con una mano.
 
@@ -22,7 +22,7 @@ App Android para un repartidor de cosméticos con 20 años de calle. Importa los
 - Auditoría: `npm audit`
 
 ## Estructura
-- `src/features/<feature>/`: pantalla, lógica y tests juntos (`importar`, `reparto`, `orden`, `escaner`, `tabla`, `backup`)
+- `src/features/<feature>/`: pantalla, lógica y tests juntos (`importar`, `reparto`, `cierre`, `orden`, `escaner`, `tabla`, `avisos`, `backup`)
 - `src/db/`: conexión, migraciones y consultas
 - `src/dominio/`: funciones puras sin React ni Capacitor (parseo, orden, plata, teléfono)
 - `src/ui/`: tokens y componentes compartidos
@@ -59,12 +59,15 @@ Tres columnas: zona (número), cuenta (número), código (texto `RRRSSS`: repart
 - **La app dice a dónde ir**: muestra la dirección de la próxima parada y la abre en Google Maps. Reparto y parada solo sirven para ordenar.
 - **No se le pide nada nuevo a Gigot.** Se trabaja con lo que ya llega: Laparto, Sinpiq y los remitos en papel.
 - **No se calcula la ruta.** Se respeta el orden del repartidor.
-- **Orden maestro**: cada clienta guarda reparto y posición aunque no pida en una campaña. La primera importación lo carga desde Laparto. Después manda el maestro; si Laparto difiere, se avisa cuántas y se puede elegir "usar el orden de Gigot".
+- **Orden maestro**: cada clienta guarda reparto y posición aunque no pida en una campaña. La primera importación lo carga desde Laparto. Después manda el maestro; si Laparto difiere, se avisa cuántas y se puede elegir "usar el orden del archivo".
 - **Pasar una parada**: "solo esta vez" cambia el pedido; "siempre" cambia también el maestro. La `Tabla` sale del maestro.
 - **Campaña**: la confirma el usuario al importar.
 - **Plata**: siempre en centavos enteros.
 - **Ubicación**: se guarda al marcar Entregado, solo si la precisión es de 50 m o menos. Nunca se pisa una ubicación confirmada sin preguntar.
 - **Sin ubicación en tiempo real**: el repartidor lleva efectivo.
+- **Nombre neutral**: la app se llama "Reparto". "Gigot" no aparece en la interfaz, el id ni el núcleo del código: solo en los lectores de sus archivos (`laparto`, `sinpiq`, remito). Así el núcleo sirve para otras empresas más adelante.
+- **Cierre del reparto**: al terminar, la app suma lo cobrado por forma de pago (efectivo, transferencia, mitad y mitad separada en sus dos partes, pago parcial con lo que se debe, lo que queda con la gerente) y los no entregados. Se calcula en `src/dominio/cierre.ts` a partir de los pedidos, nunca se guarda un total aparte.
+- **Liviana**: pensada para un Motorola de gama media. Sin mapas, gráficos ni librerías de UI pesadas; una sola tipografía incluida; la única animación es la de entregar. APK de 15 MB como máximo.
 - **Lo que lee la cámara siempre se confirma en pantalla antes de guardarse.**
 
 ## Flujo de trabajo
@@ -99,9 +102,9 @@ Tres columnas: zona (número), cuenta (número), código (texto `RRRSSS`: repart
 
 ## Identidad visual
 - Fuente de verdad: `DESIGN.md` (colores, tipografía, medidas, componentes, movimiento) y `PRODUCT.md` (usuarios, contexto, principios). Si una pantalla contradice esos archivos, gana el archivo; si hay que cambiarlo, se pregunta.
-- Idea: **el remito en el tablero**. Tablero azul birome, hoja blanca con la dirección enorme; al entregar, la hoja se va y aparece la siguiente.
+- Idea: **paneles claros, la dirección manda**. Fondo gris muy claro, paneles blancos redondeados, números grandes y un solo acento fucsia. Verde y naranja solo para entregado y no entregado.
 - Los tokens viven en `src/ui/tokens.css` y salen tal cual de `DESIGN.md`. Nada de colores ni tamaños sueltos.
-- Prototipo de referencia: https://claude.ai/artifact/Xz8Cx5ZSvrAoEYGssgXGEb
+- Prototipo de referencia (11 pantallas, página "Diseño completo"): https://claude.ai/artifact/Xz8Cx5ZSvrAoEYGssgXGEb
 - Movimiento: criterios de Emil Kowalski (curvas y tiempos en `DESIGN.md`).
 
 ## Front

@@ -12,7 +12,7 @@ React 19 + TypeScript + Vite, empaquetado como APK con Capacitor 8. SQLite cifra
 - **El compañero de reparto**: recibe paradas que le pasa el repartidor. Puede no tener la app.
 
 ## Product Purpose
-Decirle al repartidor **a dónde ir ahora**: la dirección de la próxima parada, en el orden que él ya conoce, con un toque para navegar y un toque para marcarla. Después, ahorrar el trabajo a mano: ordenar remitos, pasar paradas y armar la `Tabla`.
+Decirle al repartidor **a dónde ir ahora**: la dirección de la próxima parada, en el orden que él ya conoce, con un toque para navegar y un toque para marcarla. Al final del día, decirle **cuánto cobró y cómo**. Después, ahorrar el trabajo a mano: ordenar remitos, pasar paradas y armar la `Tabla`.
 
 ## Positioning
 No es un ruteador. Respeta el orden que el repartidor armó en 20 años y lo guarda para siempre. Es una herramienta propia de la familia, no oficial de Gigot, y no le pide nada a Gigot.
@@ -29,9 +29,11 @@ No es un ruteador. Respeta el orden que el repartidor armó en 20 años y lo gua
 - Guarda el GPS al entregar. Abre Google Maps para navegar.
 - Avisos por WhatsApp los manda la persona; la app solo arma el mensaje.
 - Genera la `Tabla` en el formato exacto que espera Buenos Aires.
+- Hace el **cierre del reparto**: cuánto cobró en efectivo y por transferencia, cómo pagó cada una, qué se debe y qué quedó con la gerente.
+- Tiene que ser liviana: el papá usa un Motorola de gama media.
 
 ## Brand Commitments
-Sin marca propia ni de Gigot. El mundo visual sale de su trabajo real: el remito blanco, la birome azul, el clipboard, la caja de cartón.
+Se llama **Reparto**. Sin la marca de Gigot: la app no es oficial y el núcleo tiene que servir para otras empresas. Estilo que eligió Danilo: paneles claros tipo tablero de operaciones, acento fucsia, sin azul.
 
 ## Evidence on Hand
 - Archivos reales de la 813 y la 827 (no se suben a git).

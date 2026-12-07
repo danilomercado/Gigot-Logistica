@@ -1,5 +1,5 @@
 ---
-name: Reparto Gigot
+name: Reparto
 mode: operate
 platform: android
 ---
@@ -7,75 +7,84 @@ platform: android
 # Diseño
 
 ## Idea
-**El remito en el tablero.** El repartidor trabaja con un clipboard: el remito de arriba es la parada que toca. La app es eso: un tablero azul birome y, encima, una hoja blanca con la dirección enorme. Cuando entrega, la hoja se va y aparece la siguiente, como cuando da vuelta el remito.
+**Paneles claros, la dirección manda.** Un tablero de trabajo ordenado: fondo gris muy claro, paneles blancos redondeados y números grandes. Cada pantalla tiene una sola cosa protagonista: en Ahora, la altura de la calle; en Cierre, la plata cobrada. Un solo acento, fucsia, marca lo que importa ahora (la parada actual, la acción principal, el dato que hay que mirar).
 
-El mundo pone solo cuatro cosas: tipografía, colores, densidad y ese gesto. Los controles son los de Android de siempre.
+Referencia de estilo que eligió Danilo: tableros de operaciones con widgets, mucho aire, gráficos simples. Los controles son los de Android de siempre.
 
 ## Escena
-De día, al sol, parado en la vereda con el clipboard en la otra mano. Por eso el tema claro es el principal: hoja blanca y tinta casi negra, el máximo contraste posible. El oscuro existe para cargar remitos de noche.
+De día, al sol, parado en la vereda, con una mano. Tema claro: es el que mejor se lee al sol y en una pantalla LCD gasta lo mismo que uno oscuro. El oscuro queda para después.
 
 ## Colores
-Estrategia: **tablero comprometido**. El azul cubre el fondo y la barra superior; las hojas son blancas; el color de estado solo aparece donde significa algo.
 
-| Token | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `--tablero` | `#1F3A93` | `#0E1A40` | Fondo detrás de las hojas, barra superior |
-| `--tablero-tinta` | `#FFFFFF` | `#E6EBF7` | Texto sobre el tablero |
-| `--hoja` | `#FFFFFF` | `#1A2134` | Superficie de cada parada |
-| `--tinta` | `#14171F` | `#F2F4F8` | Texto principal |
-| `--tinta-2` | `#4A5160` | `#B4BCCC` | Texto secundario (nunca gris sobre color) |
-| `--linea` | `#D3D9E4` | `#2E3850` | Bordes y divisores |
-| `--birome` | `#1F3A93` | `#8FA8FF` | Acción principal (Navegar), selección |
-| `--carton` | `#EAD6B2` | `#3A2F1E` | Panel de la caja: bultos y artículos sueltos |
-| `--carton-tinta` | `#4E3A1C` | `#F0DDBA` | Texto sobre cartón |
-| `--entregado` | `#127A43` | `#5BD196` | Estado entregado |
-| `--no-entregado` | `#A65308` | `#F2A65A` | Estado no entregado |
-| `--error` | `#B3261E` | `#FF8A80` | Errores |
+| Token | Valor | Uso |
+|---|---|---|
+| `--fondo` | `#F2F3F6` | Fondo de todas las pantallas |
+| `--panel` | `#FFFFFF` | Paneles, hojas inferiores, barra de navegación |
+| `--borde` | `#E4E6EC` | Borde de paneles (1 px) y divisores |
+| `--suave` | `#F7F8FA` | Opciones dentro de un panel, campos secundarios |
+| `--tinta` | `#16181D` | Texto principal, botón oscuro (Siguiente, Compartir) |
+| `--tinta-2` | `#5B6170` | Texto secundario y etiquetas |
+| `--acento` | `#D61F63` | Acción principal (Cómo llego, Cargar), parada actual, barras destacadas |
+| `--acento-suave` | `#FDE7EF` | Fondo de chips, fila actual, pestaña activa |
+| `--acento-tinta` | `#A3164B` | Texto sobre `--acento-suave` |
+| `--grafico-suave` | `#F6C3D6` | Barras no destacadas |
+| `--entregado` | `#127A43` | Botón Entregado, estado entregado |
+| `--entregado-suave` | `#E3F3EA` | Fondo de estado entregado (texto `#0E5E35`) |
+| `--no-entregado` | `#B4400A` | Botón No entregado, estado no entregado |
+| `--no-entregado-suave` | `#FCEBDD` | Fondo de estado no entregado (texto `#8A3207`) |
 
-Sin violeta, sin degradés, sin vidrio.
+Contrastes verificados: todo el texto pasa AA (blanco sobre `--acento` 4,96:1; `--tinta-2` sobre blanco 6,2:1). Sin azul, sin violeta, sin degradés, sin vidrio.
 
 ## Tipografía
-Una sola familia: **Atkinson Hyperlegible Next** (400, 600, 800), incluida en la app. Está hecha para que cada letra se distinga con poca visión: sirve al sol y para gente mayor. Números tabulares en montos y paradas.
+Una sola familia: **Geist** (400 a 800, variable), incluida en la app. Números tabulares en montos, paradas y horas.
 
 | Rol | Tamaño | Peso | Uso |
 |---|---|---|---|
-| Dirección | 40 / 44 | 800 | La calle y el número de la parada actual |
-| Título | 26 / 30 | 800 | Títulos de pantalla, monto a cobrar |
-| Destacado | 20 / 26 | 600 | Nombre de la clienta, botones |
-| Cuerpo | 18 / 26 | 400 | Texto general |
-| Chico | 16 / 22 | 600 | Etiquetas. Nunca menos de 16 |
+| Altura | 80 / 80, tracking -0,05em | 800 | El número de la casa en Ahora |
+| Calle | 30 / 34, tracking -0,02em | 700 | La calle en Ahora |
+| Cifra | 46 / 52 | 800 | Total cobrado en Cierre |
+| Título | 22 / 28 | 700 | Título de pantalla |
+| Destacado | 18 / 24 | 700 | Nombres, filas de lista, botones |
+| Cuerpo | 17 / 23 | 400 | Texto general |
+| Etiqueta | 15 / 20 | 600 | Etiquetas de panel. Nunca menos de 14 |
 
-En `sp`/`rem`: respeta el tamaño de letra del sistema.
+En `rem`: respeta el tamaño de letra del sistema.
 
 ## Forma y medidas
-- Radio: hojas 20 px, botones 16 px, chips 999 px.
-- Botón principal: 56 dp de alto, ancho completo. Mínimo táctil: 48 dp, con 8 dp de separación.
-- Acciones principales abajo, al alcance del pulgar.
-- Espaciado en pasos de 4: 8, 12, 16, 24, 32.
-- Sombra solo en la hoja sobre el tablero: `0 8px 24px rgb(0 0 0 / .18)`.
+- Radios: paneles 22 px, botones 16 a 18 px, filas 16 px, chips 999 px.
+- Paneles con borde de 1 px y sin sombra (más liviano y más limpio). Sombra solo en la barra flotante de Ordenar.
+- Botones principales de 60 a 64 dp de alto. Mínimo táctil 48 dp, con 8 dp de separación.
+- Márgenes de pantalla de 12 px; separación entre paneles de 10 px; relleno interno de 16 a 18 px.
 
-## Componentes
-- **Hoja de parada**: el clip arriba (barra corta, solo decoración funcional: marca cuál es la hoja actual), dirección, entrecalles, localidad · barrio, nombre, monto, panel de cartón con bultos y sueltos.
-- **Botones**: relleno birome (Navegar), relleno verde (Entregado), contorno ámbar (No entregado), texto (acciones secundarias).
-- **Hoja inferior** (bottom sheet) para elegir motivo de no entrega: 8 botones grandes con las palabras del remito.
-- **Hoja "¿Cómo pagó?"**: "Todo en efectivo" grande y primero; después Transferencia, Mitad y mitad, Pagó una parte y Queda con la gerente. Si la parada no cobra, no aparece.
-- **Snackbar** para confirmar con **Deshacer**, 6 segundos.
-- **Filas de lista**: número de parada, dirección en 20 px, nombre, estado con ícono y palabra.
-- **Íconos**: Material Symbols Rounded, trazo 2, tamaño 24 o 28.
+## Navegación
+Barra inferior de Android con 4 destinos: **Ahora**, **Recorrido**, **Cierre**, **Más**. Pestaña activa con pastilla `--acento-suave`, ícono y texto `--acento-tinta`. Las pantallas de Más (Escanear, Cargar campaña, Tabla, Clientas nuevas, Avisar, Ordenar) tienen flecha para volver y respetan el Atrás del sistema.
+
+## Pantallas
+- **Ahora**: arriba "Reparto 004" y un anillo con las paradas hechas. Panel de la parada: chip oscuro "Parada 33", calle, altura enorme, entrecalles, botón "Cómo llego" y botón de WhatsApp. Panel de la clienta: iniciales, nombre, bultos y monto a cobrar. Panel "Después" con las dos que siguen. Abajo: No entregado (contorno naranja) y Entregado (verde).
+- **¿Cómo pagó?** (hoja inferior): grilla con "Todo en efectivo" ancho y verde arriba; debajo Transferencia, Mitad y mitad, Pagó una parte y Con la gerente. Mitad y mitad pide los dos montos y completa uno solo. Si la parada no cobra, no aparece.
+- **¿Qué pasó?** (hoja inferior): los 8 motivos en grilla de 2 columnas.
+- **Recorrido**: buscador, control segmentado Todas / Faltan / Hechas, lista con número en cuadrado (verde con tilde, naranja con cruz, fucsia la actual con la palabra "Ahora").
+- **Cierre**: total cobrado; barra efectivo/transferencias con sus montos; "tendrías que tener $X en efectivo"; entregados y no entregados; "Cómo pagaron" forma por forma con cantidad y monto (mitad y mitad muestra sus dos partes, pago parcial muestra lo que se debe); entregas por hora; botón para mandar el cierre por WhatsApp.
+- **Escanear**: cámara arriba, panel de resultado abajo con tres casos: "Ya la conozco", "Clienta nueva, revisá" (dirección y teléfono editables) y "No está en la lista" (remito de una campaña sin cargar: lleva a Cargar campaña).
 
 ## Movimiento
-- Se marcan unas 100 paradas por día: el movimiento es corto y solo confirma. Criterio de Emil Kowalski: lo que se repite mucho casi no se anima.
-- Curvas: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` para todo lo que entra o sale; `--ease-hoja: cubic-bezier(0.32, 0.72, 0, 1)` para hojas inferiores. Nunca `ease-in`.
-- **El gesto propio**: al confirmar la entrega, la hoja sube un poco y se va (220 ms, `--ease-out`, solo `transform` y `opacity`) con el sello "Entregado". La siguiente ya está debajo. Con animaciones desactivadas: fundido de 150 ms.
-- Presión de botones: escala 0,98 en 120 ms. Hojas inferiores: 280 ms. Snackbar: transición, no keyframes, para que se pueda interrumpir.
-- Nada de entradas animadas, rebotes ni `scale(0)`.
+- Unas 100 paradas por día: el movimiento es corto y solo confirma (criterio de Emil Kowalski).
+- Curvas: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`; hojas inferiores `cubic-bezier(0.32, 0.72, 0, 1)`. Nunca `ease-in`.
+- **Al entregar**: los paneles de la parada salen 24 px a la izquierda con fundido (220 ms) y los de la siguiente entran desde la derecha. Solo `transform` y `opacity`.
+- Presión de botones: escala 0,97 en 120 ms. Hojas inferiores: 280 ms. Snackbar con Deshacer, 6 s.
+- Nada que se repita solo (sin pulsos, sin cargas animadas infinitas). Con animaciones desactivadas: cambio instantáneo.
+
+## Rendimiento (Motorola de gama media)
+- Gráficos con CSS (barras con `div`, anillo con `conic-gradient`), sin librerías de gráficos ni mapas.
+- Una fuente variable incluida (unos 70 KB). Íconos SVG en línea, sin paquetes de íconos.
+- Listas largas: solo se dibuja lo visible si pasan de 150 filas.
 
 ## Prototipo
-Pantallas navegables: https://claude.ai/artifact/Xz8Cx5ZSvrAoEYGssgXGEb (Hoy, Parada, Lista, Escanear, Cargar campaña, Tabla). Datos inventados.
+https://claude.ai/artifact/Xz8Cx5ZSvrAoEYGssgXGEb, página "Diseño completo": Ahora, Cierre, Recorrido, Más, Escanear, Cargar campaña, La Tabla, Ordenar y pasar, Clientas nuevas, Avisar, Abrir la app. Datos inventados.
 
 ## Lo que no se hace
-- Tarjetas iguales con ícono en círculo, etiquetas chiquitas sobre títulos, números 01/02/03.
-- Texto con degradé, vidrio, sombras duras.
+- Tarjetas iguales con ícono en círculo como estructura, números 01/02/03, etiquetas chiquitas sobre cada título.
+- Texto con degradé, vidrio, sombras duras, bordes de color solo de un lado.
 - Emojis como íconos.
-- Estados indicados solo por color.
-- Ventanas emergentes (modales) cuando alcanza una hoja inferior o algo en la misma pantalla.
+- Estados indicados solo por color: siempre ícono y palabra.
+- Modales cuando alcanza una hoja inferior.

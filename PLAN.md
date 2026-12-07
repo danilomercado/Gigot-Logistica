@@ -45,10 +45,19 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 ### T1.5 Tokens y tipografía
 - Objetivo: el sistema visual de `DESIGN.md` listo para usar en todas las pantallas.
 - Archivos: `src/ui/tokens.css`, `src/ui/fuentes.css`, `public/fuentes/`.
-- Detalle: todos los tokens de `DESIGN.md` como variables CSS, claro y oscuro (`prefers-color-scheme`). Atkinson Hyperlegible Next 400/600/800 incluida en la app (sin cargar de internet). Tamaños en `rem` para respetar la letra del sistema. Selección de texto, foco y cursor con los colores del sistema.
+- Detalle: todos los tokens de `DESIGN.md` como variables CSS (solo tema claro por ahora). Geist variable (400 a 800) incluida en la app, sin cargar de internet. Tamaños en `rem` para respetar la letra del sistema. Selección de texto y foco con `--acento`. Clases base: `.panel`, `.chip`, `.etiqueta`.
 - Seguridad: ninguna.
 - Criterios de aceptación: una pantalla de muestra con cada token y cada tamaño se lee bien al sol en el celular, en modo avión.
-- Tests: prueba manual en el celular; captura en claro y oscuro.
+- Tests: prueba manual en el celular; captura.
+- Estado: pendiente
+
+### T1.6 Navegación
+- Objetivo: la estructura de la app con la barra inferior.
+- Archivos: `src/App.tsx`, `src/ui/BarraInferior.tsx`, rutas.
+- Detalle: 4 destinos según `DESIGN.md`: Ahora, Recorrido, Cierre, Más, con pantallas vacías por ahora. Las pantallas que salen de Más tienen flecha para volver. El Atrás del sistema funciona siempre (`@capacitor/app`).
+- Seguridad: ninguna.
+- Criterios de aceptación: se navega entre las 4 pestañas y el Atrás del celular vuelve bien.
+- Tests: cada pestaña marca la activa; Atrás desde una pantalla de Más vuelve a Más.
 - Estado: pendiente
 
 ## Fase 2: saber a dónde ir
@@ -110,7 +119,7 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 ### T2.6b Pantalla de escaneo
 - Objetivo: una sola pantalla para cargar direcciones y para ordenar la pila.
 - Archivos: `src/features/escaner/PantallaEscaner.tsx`, `src/features/escaner/guardar.ts`.
-- Detalle: clienta con domicilio guardado: vibra y muestra dirección, reparto y parada, y sigue sola. Clienta sin domicilio: muestra lo leído para confirmar, corregir o escribir a mano, y sigue. Muestra cuántas faltan.
+- Detalle: según la pantalla "Escanear" del prototipo. Tres casos: clienta con domicilio guardado (vibra, muestra dirección, clienta, reparto y parada, y sigue sola); clienta nueva (muestra lo leído para confirmar, corregir o escribir a mano); remito de una campaña que no está cargada ("No está en la lista", lleva a Cargar campaña, porque el nombre y el monto salen de Laparto). Muestra cuántas faltan.
 - Seguridad: no guardar DNI ni imágenes.
 - Criterios de aceptación: 20 remitos ya conocidos seguidos, en modo avión y sin tocar la pantalla.
 - Tests: conocida; nueva; otra campaña; cuenta que no está; corregir antes de guardar; cancelar no guarda.
@@ -125,22 +134,40 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 - Tests: encontrada; varias opciones; ninguna; servicio caído.
 - Estado: pendiente
 
-### T2.8 Lista del reparto
-- Objetivo: paradas en orden, con avance y total a cobrar.
-- Archivos: `src/features/reparto/PantallaReparto.tsx`.
-- Detalle: según la pantalla "Lista" del prototipo. Elegir zona y reparto. **La dirección es lo más grande**; después nombre, entrecalles o referencia, barrio, monto y número de parada. Buscador por nombre, orden o cuenta. Monto 0: "No cobra".
+### T2.8 Recorrido
+- Objetivo: paradas en orden, con avance.
+- Archivos: `src/features/reparto/PantallaRecorrido.tsx`.
+- Detalle: según la pantalla "Recorrido" del prototipo. Elegir zona y reparto. Control segmentado Todas / Faltan / Hechas. Cada fila: número en cuadrado con su estado (tilde verde, cruz naranja, fucsia con "Ahora"), dirección, nombre y monto, o el motivo si no se entregó. Buscador por calle, nombre o cuenta. Monto 0: "No cobra". Tocar una fila la abre en Ahora.
 - Seguridad: ninguna extra.
 - Criterios de aceptación: fluida con 150 paradas a 360 px de ancho.
 - Tests: orden correcto; búsqueda sin acentos; reparto vacío; monto 0.
 - Estado: pendiente
 
-### T2.9 Detalle y entrega
-- Objetivo: ver una parada y marcarla.
-- Archivos: `src/features/reparto/PantallaParada.tsx`, `src/features/reparto/estado.ts`.
-- Detalle: según la pantalla "Parada" del prototipo y el gesto de `DESIGN.md`. Arriba, la dirección gigante y el botón Navegar. Después entrecalles, cobro, bultos y artículos sueltos. Botones Entregado y No entregado (los 8 motivos de CLAUDE.md). Entregado abre "¿Cómo pagó?" (efectivo, transferencia, mitad y mitad, parte, gerente); los montos se validan para que sumen el total y se guardan en centavos. Al marcar, muestra la dirección de la siguiente y permite deshacer.
+### T2.9a Pantalla Ahora
+- Objetivo: la parada actual con todo lo necesario para ir y cobrar.
+- Archivos: `src/features/reparto/PantallaAhora.tsx`, `src/features/reparto/estado.ts`.
+- Detalle: según la pantalla "Ahora" del prototipo. Anillo con paradas hechas; panel con chip de parada, calle, altura enorme, entrecalles, "Cómo llego" y WhatsApp; panel de clienta con bultos, sueltos y monto; panel "Después" con las dos siguientes. Botones Entregado y No entregado (los 8 motivos). Al marcar, transición de `DESIGN.md`, pasa a la siguiente y aparece Deshacer.
 - Seguridad: ninguna extra.
-- Criterios de aceptación: marcar una entrega lleva un toque; el estado sigue después de cerrar la app.
-- Tests: entregar; no entregar exige motivo; deshacer; última parada.
+- Criterios de aceptación: marcar una entrega sin cobro lleva un toque; el estado sigue después de cerrar la app.
+- Tests: entregar; no entregar exige motivo; deshacer; última parada; reparto terminado lleva a Cierre.
+- Estado: pendiente
+
+### T2.9b ¿Cómo pagó?
+- Objetivo: registrar la forma de pago de cada entrega.
+- Archivos: `src/features/reparto/HojaPago.tsx`, `src/dominio/pago.ts` y su test.
+- Detalle: grilla de `DESIGN.md`: Todo en efectivo, Transferencia, Mitad y mitad, Pagó una parte, Con la gerente. `pago.ts` arma el registro en centavos: mitad y mitad guarda las dos partes (completa una sola y suman el total); pago parcial guarda lo pagado y lo que se debe; gerente guarda el monto y 0 cobrado. Si la parada no cobra, no se abre.
+- Seguridad: ninguna extra.
+- Criterios de aceptación: con cobro, entregar lleva dos toques (Entregado y la forma de pago).
+- Tests: cada forma; mitad y mitad que no suma el total; parcial mayor al total; monto con coma o punto; centavos.
+- Estado: pendiente
+
+### T2.9c Cierre del reparto
+- Objetivo: el conteo del día por forma de pago.
+- Archivos: `src/dominio/cierre.ts` y su test, `src/features/cierre/PantallaCierre.tsx`.
+- Detalle: según la pantalla "Cierre" del prototipo. `cierre.ts` recibe los pedidos del reparto y devuelve: total cobrado, efectivo en mano (efectivo + parte en efectivo de mitad y mitad + pagos parciales), transferencias (transferencia + parte por banco de mitad y mitad), por cada forma cantidad y monto, lo que deben los parciales, lo que queda con la gerente, no entregados con su monto y entregas por hora. Nada se guarda aparte: se calcula siempre de los pedidos. Botón para mandar un resumen en texto por WhatsApp (sin nombres de clientas).
+- Seguridad: el resumen de WhatsApp lleva solo totales.
+- Criterios de aceptación: con la primera campaña real, el efectivo que dice la app coincide con la plata contada.
+- Tests: reparto vacío; todo efectivo; mezcla de las 5 formas; deshacer una entrega cambia el cierre; la suma de formas da el total; centavos sin redondeo.
 - Estado: pendiente
 
 ### T2.10 Guardar ubicación y navegar
@@ -221,6 +248,15 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 
 ## Fase 5: cierre
 
+### T5.0 Prueba de peso y batería
+- Objetivo: confirmar que la app es liviana en el celular del papá.
+- Archivos: ninguno de código; resultados en este archivo.
+- Detalle: medir tamaño del APK (15 MB como máximo), tiempo de apertura (menos de 2 s), y batería en un día de reparto real comparada con un día sin la app.
+- Seguridad: ninguna.
+- Criterios de aceptación: los tres números anotados acá y dentro del límite.
+- Tests: medición manual.
+- Estado: pendiente
+
 ### T5.1 Revisión de seguridad y APK firmado
 - Objetivo: versión estable instalada.
 - Archivos: configuración de firma, `AndroidManifest.xml`.
@@ -233,13 +269,15 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 ## Después
 - Planilla de rechazos y liquidación (`Impreso`, `Resultado`, `Liquida`). Un error ahí cuesta plata: se planifica aparte, con la app ya probada.
 - Mapa propio sin internet.
+- Modo oscuro (solo si el celular tiene pantalla OLED).
+- Versión paga por mes para otros repartidores de catálogo: necesita cuentas, servidor, un lector por empresa y cumplir la ley de datos personales. Se evalúa recién cuando la app funcione bien para el papá.
 
 ## Riesgos y decisiones abiertas
 - Lectura del domicilio con la cámara: si en el celular real no llega a 16 de 20, se cae a carga manual (T2.6a lo mide).
 - Georef no encuentra pasillos, FONAVI ni calles numeradas: esas se corrigen a mano o con el GPS al entregar.
 - La `Tabla` no se manda hasta que coincida con una hecha a mano.
 - Formas de pago: confirmar con el papá cómo anota hoy "queda con la gerente" y el pago parcial, y si la tía los necesita separados en la liquidación.
-- Celular del papá: modelo y versión de Android todavía sin anotar (T1.2).
+- Celular del papá: Motorola, modelo y versión de Android todavía sin anotar (T1.2). Define si la cámara en vivo de T2.6a anda fluida.
 
 ## Para confirmar con el papá
 - ¿Entre las `000` hay clientas viejas que saltearon una campaña?
