@@ -1,0 +1,35 @@
+# Datos reales de Gigot: nunca a git
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.prn
+*.txt
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+datos-reales/
+
+# Claves de firma de Android
+*.keystore
+*.jks
+keystore.properties
+
+# Secretos y local
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependencias y builds
+node_modules/
+dist/
+build/
+android/app/build/
+android/.gradle/
+android/local.properties
+.DS_Store
+Thumbs.db
