@@ -34,5 +34,5 @@ android/local.properties
 .DS_Store
 Thumbs.db
 
-# Capturas del prototipo para el README (datos inventados)
-!docs/capturas/*.png
+# Capturas y logo del diseño (datos inventados)
+!docs/diseno/**/*.png

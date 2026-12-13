@@ -8,11 +8,11 @@ Android · funciona sin internet · pensada para usarse al sol y con una mano
 
 <br>
 
-<img src="docs/capturas/ahora.png" width="200" alt="Pantalla Ahora: la dirección de la parada 33, Buenos Aires 1820, con el monto a cobrar y los botones Entregado y No entregado">
+<img src="docs/diseno/pantallas/01-ahora.png" width="200" alt="Pantalla Ahora: la dirección de la parada 33, Buenos Aires 1820, con el monto a cobrar y los botones Entregado y No entregado">
 &nbsp;
-<img src="docs/capturas/cierre.png" width="200" alt="Pantalla Cierre: total cobrado en el día separado en efectivo y transferencias, y el detalle por forma de pago">
+<img src="docs/diseno/pantallas/03-cierre.png" width="200" alt="Pantalla Cierre: total cobrado en el día separado en efectivo y transferencias, y el detalle por forma de pago">
 &nbsp;
-<img src="docs/capturas/recorrido.png" width="200" alt="Pantalla Recorrido: la lista de paradas en orden, con las entregadas, la no entregada y la actual marcada">
+<img src="docs/diseno/pantallas/02-recorrido.png" width="200" alt="Pantalla Recorrido: la lista de paradas en orden, con las entregadas, la no entregada y la actual marcada">
 
 </div>
 
@@ -36,11 +36,11 @@ Mi viejo reparte cosméticos por catálogo desde hace 20 años. Cada campaña ll
 | **La Tabla** | Arma el archivo de orden que se manda a la empresa para que la campaña siguiente llegue ordenada. |
 
 <div align="center">
-<img src="docs/capturas/escanear.png" width="200" alt="Pantalla Escanear: la cámara sobre un remito y el resultado, una clienta ya conocida">
+<img src="docs/diseno/pantallas/05-escanear.png" width="200" alt="Pantalla Escanear: la cámara sobre un remito y el resultado, una clienta ya conocida">
 &nbsp;
-<img src="docs/capturas/ordenar.png" width="200" alt="Pantalla Ordenar: paradas marcadas para pasar a otro reparto">
+<img src="docs/diseno/pantallas/08-ordenar.png" width="200" alt="Pantalla Ordenar: paradas marcadas para pasar a otro reparto">
 &nbsp;
-<img src="docs/capturas/mas.png" width="200" alt="Pantalla Más: escanear, avisar, clientas nuevas, cargar campaña, Tabla y copia de seguridad">
+<img src="docs/diseno/pantallas/04-mas.png" width="200" alt="Pantalla Más: escanear, avisar, clientas nuevas, cargar campaña, Tabla y copia de seguridad">
 </div>
 
 ## Cómo está pensada
@@ -73,7 +73,7 @@ En desarrollo. El diseño está cerrado y el plan, partido en tareas chicas, est
 | [`CLAUDE.md`](CLAUDE.md) | Cómo funciona el negocio, decisiones y reglas de trabajo |
 | [`PLAN.md`](PLAN.md) | Fases y tareas |
 
-Las capturas son del prototipo y todos los nombres, direcciones y montos son inventados. Los archivos reales de la empresa nunca entran al repositorio.
+Las capturas son del diseño (carpeta `docs/diseno/`) y y todos los nombres, direcciones y montos son inventados. Los archivos reales de la empresa nunca entran al repositorio.
 
 ---
 

@@ -45,7 +45,7 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 ### T1.5 Tokens y tipografía
 - Objetivo: el sistema visual de `DESIGN.md` listo para usar en todas las pantallas.
 - Archivos: `src/ui/tokens.css`, `src/ui/fuentes.css`, `public/fuentes/`.
-- Detalle: todos los tokens de `DESIGN.md` como variables CSS (solo tema claro por ahora). Geist variable (400 a 800) incluida en la app, sin cargar de internet. Tamaños en `rem` para respetar la letra del sistema. Selección de texto y foco con `--acento`. Clases base: `.panel`, `.chip`, `.etiqueta`.
+- Detalle: todos los tokens de `DESIGN.md` como variables CSS (solo tema claro por ahora). Figtree (500 a 800) y Unbounded (500 y 700) incluida en la app, sin cargar de internet. Tamaños en `rem` para respetar la letra del sistema. Selección de texto y foco con `--acento`. Clases base: `.panel`, `.chip`, `.etiqueta`.
 - Seguridad: ninguna.
 - Criterios de aceptación: una pantalla de muestra con cada token y cada tamaño se lee bien al sol en el celular, en modo avión.
 - Tests: prueba manual en el celular; captura.
@@ -137,7 +137,7 @@ Reglas, formatos y decisiones: ver `CLAUDE.md`.
 ### T2.8 Recorrido
 - Objetivo: paradas en orden, con avance.
 - Archivos: `src/features/reparto/PantallaRecorrido.tsx`.
-- Detalle: según la pantalla "Recorrido" del prototipo. Elegir zona y reparto. Control segmentado Todas / Faltan / Hechas. Cada fila: número en cuadrado con su estado (tilde verde, cruz naranja, fucsia con "Ahora"), dirección, nombre y monto, o el motivo si no se entregó. Buscador por calle, nombre o cuenta. Monto 0: "No cobra". Tocar una fila la abre en Ahora.
+- Detalle: según la pantalla "Recorrido" del prototipo. Elegir zona y reparto. Control segmentado Todas / Faltan / Hechas. Cada fila: número en cuadrado con su estado (tilde verde, cruz naranja, violeta con "Ahora"), dirección, nombre y monto, o el motivo si no se entregó. Buscador por calle, nombre o cuenta. Monto 0: "No cobra". Tocar una fila la abre en Ahora.
 - Seguridad: ninguna extra.
 - Criterios de aceptación: fluida con 150 paradas a 360 px de ancho.
 - Tests: orden correcto; búsqueda sin acentos; reparto vacío; monto 0.
