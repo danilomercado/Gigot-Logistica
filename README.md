@@ -57,12 +57,12 @@ Mi viejo reparte cosméticos por catálogo desde hace 20 años. Cada campaña ll
 ## El diseño
 
 <div align="center">
-<img src="docs/diseno/marca.png" width="720" alt="Lámina de marca: logo, paleta violeta y tipografías Unbounded y Figtree">
+<img src="docs/diseno/marca.png" width="720" alt="Lámina de marca: logo, paleta grafito y verde, y tipografías Bricolage Grotesque y Hanken Grotesk">
 </div>
 
 - **Logo:** una R de un solo trazo. La pata es el camino y termina en un aro, que es la parada. Funciona en 16 px y en una sola tinta. Archivos en [`docs/diseno/logo/`](docs/diseno/logo).
-- **Colores:** violeta `#6C2BD9` como único acento sobre un fondo lavanda muy claro y un azul noche `#1B1038` para la parada actual. Verde y naranja solo para Entregado y No estaba.
-- **Letras:** Unbounded para direcciones y plata (1820, $48.350) y Figtree para todo lo demás, pensada para leerse al sol.
+- **Colores:** grafito `#252B2E` para la parada actual, un solo acento verde `#2F7D6B` para la acción principal y lo entregado, sobre un fondo gris claro `#F2F3F1` con paneles blancos. Ocre solo para "no estaba" y avisos. Sin degradés: se ve como una herramienta de trabajo, no como una app llamativa.
+- **Letras:** Bricolage Grotesque para direcciones y plata (1820, $48.350) y Hanken Grotesk para todo lo demás, pensada para leerse al sol.
 - **Camino:** la línea de puntos que une las próximas paradas repite la idea del logo.
 
 Las 11 pantallas están en [`docs/diseno/pantallas/`](docs/diseno/pantallas) y [`DESIGN.md`](DESIGN.md) explica cada decisión.
