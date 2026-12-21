@@ -102,9 +102,8 @@ Tres columnas: zona (número), cuenta (número), código (texto `RRRSSS`: repart
 
 ## Identidad visual
 - Fuente de verdad: `DESIGN.md` (colores, tipografía, medidas, componentes, movimiento) y `PRODUCT.md` (usuarios, contexto, principios). Si una pantalla contradice esos archivos, gana el archivo; si hay que cambiarlo, se pregunta.
-- Idea: **paneles claros, la dirección manda**. Fondo gris muy claro, paneles blancos redondeados, números grandes y un solo acento violeta. Verde y naranja solo para entregado y no entregado.
+- Idea: **paneles claros, la dirección manda**. Fondo gris muy claro, paneles blancos redondeados, números grandes y un solo acento verde apagado. Ocre solo para "no estaba" y avisos. Aspecto de herramienta de trabajo, no de app llamativa.
 - Los tokens viven en `src/ui/tokens.css` y salen tal cual de `DESIGN.md`. Nada de colores ni tamaños sueltos.
-- Prototipo de referencia (11 pantallas y lámina de marca): https://claude.ai/artifact/HNFm3NVz8hUu3c142Jxc2m
 - Capturas del diseño en `docs/diseno/pantallas/` y logo en `docs/diseno/logo/`: la implementación tiene que verse igual.
 - Movimiento: criterios de Emil Kowalski (curvas y tiempos en `DESIGN.md`).
 

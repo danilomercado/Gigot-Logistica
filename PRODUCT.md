@@ -33,7 +33,7 @@ No es un ruteador. Respeta el orden que el repartidor armó en 20 años y lo gua
 - Tiene que ser liviana: el papá usa un Motorola de gama media.
 
 ## Brand Commitments
-Se llama **Reparto**. Sin la marca de Gigot: la app no es oficial y el núcleo tiene que servir para otras empresas. Estilo que eligió Danilo: paneles claros tipo tablero de operaciones, acento violeta, sin azul ni rosa.
+Se llama **Reparto**. Sin la marca de Gigot: la app no es oficial y el núcleo tiene que servir para otras empresas. Estilo que eligió Danilo: paneles claros tipo tablero de operaciones, acento verde apagado sobre grafito y gris claro, sin azul, rosa ni violeta.
 
 ## Evidence on Hand
 - Archivos reales de la 813 y la 827 (no se suben a git).
